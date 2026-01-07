@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Age Calculator</h2>
+
+        <form method="POST">
+            <input type="date" name="dob" required>
+            <button type="submit">Calculate Age</button>
+        </form>
+
+        {% if years is not none %}
+            <div class="result">
+                Age: {{ years }} Years, {{ months }} Months, {{ days }} Days
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
